@@ -2,6 +2,8 @@
 
 Check an OpenCode Console usage CSV for duplicate daily records and mismatched `cost_usd` and `cost_micro_cents` values. This free Python CLI runs offline with the standard library. It needs no API key, browser session, extension or account. It sends no telemetry.
 
+[Inspect the one-field difference between cases 2 and 3](https://szymonsheng2045.github.io/opencode-usage-audit/)
+
 **Can two identical costs both be valid?** Yes. [Case 2](examples/2-duplicate.csv) and [case 3](examples/3-different-account.csv) each add up to **$38.261696** before validation. Change just one account ID and a duplicate becomes a valid record. Run both below.
 
 [Check a file in your browser at A2A Crucible](https://a2a-crucible.xyz/opencode-go-charges/#gh-audit-readme) · [Download the source ZIP](https://github.com/szymonsheng2045/opencode-usage-audit/archive/refs/heads/main.zip) · [Test results](https://github.com/szymonsheng2045/opencode-usage-audit/actions/workflows/checks.yml)

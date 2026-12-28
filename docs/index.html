@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenCode usage CSV · Duplicate or different account?</title>
+<meta name="description" content="Inspect five reproducible OpenCode usage exports. Change one account ID to turn a duplicate daily row into a valid charge with the same dollar amount.">
+<link rel="canonical" href="https://szymonsheng2045.github.io/opencode-usage-audit/">
+<meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#13293c;background:#fafbf8;font:17px/1.6 system-ui,sans-serif}main{width:min(850px,92%);margin:auto;padding-bottom:48px}nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;border-bottom:1px solid #ccd8d4;padding:20px 0}nav b,small{font:600 13px ui-monospace,monospace;letter-spacing:.5px}a{color:#095f59;text-underline-offset:3px;text-decoration-thickness:1px}h1,h2{letter-spacing:-.035em;line-height:1.12;margin:1em 0 .45em}h1{font-size:clamp(32px,6vw,54px);max-width:770px}h2{margin-top:1.65em;font-size:28px}p{max-width:72ch;margin:12px 0}aside{background:#0c3939;color:#fff;border-radius:16px;padding:clamp(16px,4vw,30px);margin:28px 0 12px}aside small{color:#bceacf}button{color:#e7f6ee;font:inherit;font-size:15px;border:1px solid #84aca7;background:transparent;padding:9px 13px;cursor:pointer;border-radius:7px}button[aria-pressed=true]{background:#bbf2d2;color:#123d39;border-color:#bbf2d2}button:focus-visible,button:hover{outline:2px solid #fff;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}output{display:block;font-size:18px}output strong{display:block;font-size:26px;line-height:1.35;margin:20px 0 6px}table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}th,td{padding:12px 8px;border-bottom:1px solid #d0ddd7;vertical-align:top}th:first-child,td:first-child{padding-left:0}code{font-size:15px;background:#e5efec;overflow-wrap:anywhere}footer{border-top:1px solid #ccd8d4;border-bottom:0;margin-top:40px}.sub{color:#425a62;font-size:15px}.cta{display:inline-block;font-weight:650;margin-right:18px}li{margin:.55em 0}@media(max-width:480px){table{font-size:14px}td,th{padding:9px 4px}body{font-size:16px}}
+input{width:100%;accent-color:#bbf2d2} summary{cursor:pointer;padding:.7em 0;font-weight:650}details{border-bottom:1px solid #ccd8d4}main{overflow-wrap:anywhere}output{font-variant-numeric:tabular-nums} </style></head>
+<body><main>
+<nav><b>opencode-usage-audit / Python 3.9+</b><a href="https://github.com/szymonsheng2045/opencode-usage-audit">Source on GitHub ↗</a></nav>
+
+<h1>Two identical costs. One duplicate?</h1>
+<p>Both files sum to <b>$38.261696</b> before validation. Only one passes the daily usage check. Compare the last record with record 2 and look at the account ID.</p>
+<aside><small>02 VS 03 / CHANGE ONE FIELD</small><div class="row"><button aria-pressed="true">Same account</button><button aria-pressed="false">Different account</button></div>
+<div>Record 2 · svcacct_demo<br>Record 5 · <b id="uid">svcacct_demo</b></div>
+<output aria-live="polite"><strong>Reject · duplicate key</strong>Check for overlapping exports before adding the totals.</output></aside>
+<p>The key combines UTC date, account type, account ID, provider and model. Reusing an amount alone tells you very little. A repeated key flags a problem in this export. It cannot prove that anyone was billed twice.</p>
+<h2>Inspect the five files</h2>
+<p>Expand a case to see how to reproduce the result. The header counts as record 1. The <a href="https://opencode.ai/docs/console/api/usage-export/">OpenCode example</a> uses replacement identifiers here. Cases 2–5 are synthetic.</p>
+<details><summary>01 · Three daily records</summary><p>565 requests total $23.138348. The service account accounts for $15.123348. <a href="https://github.com/szymonsheng2045/opencode-usage-audit/blob/main/examples/1-original.csv">Original CSV</a></p></details>
+<details><summary>02 · Repeat a record</summary><p>Record 5 has the same key as record 2. Check the export windows before counting either row again. <a href="https://github.com/szymonsheng2045/opencode-usage-audit/blob/main/examples/2-duplicate.csv">Duplicate CSV</a></p></details>
+<details><summary>03 · Change the account ID</summary><p>The two rows now have distinct keys. Keep both and verify 977 requests and $38.261696. <a href="https://github.com/szymonsheng2045/opencode-usage-audit/blob/main/examples/3-different-account.csv">Different account CSV</a></p></details>
+<details><summary>04 · Change one micro-cent</summary><p>One USD equals 100,000,000 micro-cents. Record 2 disagrees by $0.00000001. Compare before rounding to cents. <a href="https://github.com/szymonsheng2045/opencode-usage-audit/blob/main/examples/4-mismatch.csv">Mismatch CSV</a></p></details>
+<details><summary>05 · Keep zero-cost usage</summary><p>412 requests with $0.00 reported cost still count as usage. The file cannot explain why the cost was zero. <a href="https://github.com/szymonsheng2045/opencode-usage-audit/blob/main/examples/5-zero.csv">Zero-cost CSV</a></p></details>
+<h2>Run the independent check</h2><p>From the <a href="https://github.com/szymonsheng2045/opencode-usage-audit">source folder</a>, run <code>python3 audit.py --demo</code>. Expect 5/5 matched, including two deliberate rejections. To check a daily export offline, run <code>python3 audit.py usage.csv</code>.</p>
+<p>For a separate TypeScript implementation, <a href="https://a2a-crucible.xyz/opencode-go-charges/">check an export in A2A Crucible</a>. Reconcile any suspected payment with an invoice before disputing a charge.</p>
+<script>
+const buttons=document.querySelectorAll('button'), result=document.querySelector('output'), initial=result.innerHTML;
+buttons.forEach((b,i)=>b.onclick=()=>{
+ document.querySelector('#uid').textContent=i?'svcacct_other':'svcacct_demo';
+ result.innerHTML=i?'<strong>Keep both · $38.261696</strong>977 requests across distinct daily keys.':initial;
+ buttons.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
+});
+</script>
+
+<footer><b>MIT · No telemetry</b><a href="https://github.com/szymonsheng2045/opencode-usage-audit/blob/main/LICENSE">License</a></footer>
+</main></body></html>
