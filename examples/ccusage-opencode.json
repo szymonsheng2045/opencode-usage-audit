@@ -1,0 +1,57 @@
+{
+  "daily": [
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 83712,
+      "date": "2027-01-01",
+      "inputTokens": 21124,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 83712,
+          "inputTokens": 21124,
+          "missingPricing": true,
+          "modelName": "deepseek-v4.1-flash-free",
+          "outputTokens": 3177
+        }
+      ],
+      "modelsUsed": [
+        "deepseek-v4.1-flash-free"
+      ],
+      "outputTokens": 3177,
+      "totalTokens": 114646
+    },
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 60672,
+      "date": "2027-01-02",
+      "inputTokens": 42321,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 60672,
+          "inputTokens": 42321,
+          "missingPricing": true,
+          "modelName": "hy4-flash-free",
+          "outputTokens": 2847
+        }
+      ],
+      "modelsUsed": [
+        "hy4-flash-free"
+      ],
+      "outputTokens": 2847,
+      "totalTokens": 115099
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 144384,
+    "inputTokens": 63445,
+    "outputTokens": 6024,
+    "totalTokens": 229745,
+    "unpricedModels": [
+      "deepseek-v4.1-flash-free",
+      "hy4-flash-free"
+    ]
+  }
+}

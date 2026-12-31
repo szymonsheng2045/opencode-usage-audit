@@ -8,6 +8,34 @@ Check an OpenCode Console usage CSV for duplicate daily records and mismatched `
 
 [Check a file in your browser at A2A Crucible](https://a2a-crucible.xyz/opencode-go-charges/#gh-audit-readme) · [Download the source ZIP](https://github.com/szymonsheng2045/opencode-usage-audit/archive/refs/heads/main.zip) · [Test results](https://github.com/szymonsheng2045/opencode-usage-audit/actions/workflows/checks.yml)
 
+## Check a ccusage OpenCode daily report
+
+Does the sum of input, output, cache reads and cache writes equal the reported total **on each day**? Check before repricing. Python 3.9+ works offline. The demo includes a deliberate review case and needs no installation of ccusage.
+
+    python3 check_ccusage.py --demo
+
+Expect **229,745 total**, **213,853 across four fields**, **+15,892 to review** and a missing-price warning. To check your own report, run this locally with an installed ccusage CLI (tested with 20.1.8). No upload is needed.
+
+    ccusage opencode daily --offline --json --no-cost | python3 check_ccusage.py -
+
+Or use `python3 check_ccusage.py daily.json`. Exit 0 means the daily sums match with no detected missing-price flag, 1 means review, and 2 means invalid input. The JSON does not always identify the source agent. Use a single OpenCode daily export. A zero gap says nothing about payment or rate accuracy.
+
+### Reproduce the difference
+
+[This fixture](examples/ccusage-opencode.json) comes from **replaying** the [18 public run counts](examples/opencode-runs.csv) in a temporary SQLite database. Dates and message structure are synthetic. The original generated counts include reasoning. The first replay splits that field into visible output and reasoning. The control groups both under output, keeping total usage constant. To reproduce on macOS or Linux, replace the last argument with the path to your installed ccusage 20.1.8 executable.
+
+    python3 replay_ccusage.py /path/to/ccusage > split.json
+    python3 replay_ccusage.py --fold /path/to/ccusage > folded.json
+    python3 check_ccusage.py split.json
+    python3 check_ccusage.py folded.json
+
+| Replay | Input | Output | Cache reads | Cache writes | Reported total | Difference |
+|---|---:|---:|---:|---:|---:|---:|
+| Separate reasoning | 63,445 | 6,024 | 144,384 | 0 | 229,745 | +15,892 |
+| Folded into output | 63,445 | 21,916 | 144,384 | 0 | 229,745 | 0 |
+
+The gap matches the two known reasoning counts (6,633 and 9,259) **in this fixture only**. Both runs have missing pricing flags. A positive gap alone cannot establish an overcharge, identify a model or tell you which rate applies. Check the original token definitions before pricing. A daily aggregate also cannot tell you how many tasks passed.
+
 ## When does a cheaper model cost more?
 
 Run `python3 reprice.py` with the [18 anonymized runs](examples/opencode-runs.csv). It works offline. To test your own usage, [drop an existing OpenCode session into the browser calculator](https://a2a-crucible.xyz/opencode-go-vs-zen/#gh-task). Keep all raw session files private.
