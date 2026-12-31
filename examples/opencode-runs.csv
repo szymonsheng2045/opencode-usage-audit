@@ -1,0 +1,19 @@
+run,task,model,seconds,passed,checks,steps,tools,uncached,cached,generated,reasoning,observedUSD
+a1,allowance,opencode/deepseek-v4.1-flash-free,10.21,1,12,3,read edit,2820,8704,1022,638,0
+a1,billing,opencode/deepseek-v4.1-flash-free,10.93,1,17,3,read edit,2129,9472,1063,731,0
+a1,ledger,opencode/deepseek-v4.1-flash-free,7.66,1,8,3,read edit,2400,8704,534,149,0
+a2,allowance,opencode/deepseek-v4.1-flash-free,10.17,1,12,3,read edit,2147,9472,1041,689,0
+a2,billing,opencode/deepseek-v4.1-flash-free,8.19,1,17,3,read edit,2227,8960,621,303,0
+a2,ledger,opencode/deepseek-v4.1-flash-free,43.01,1,8,3,read edit,2698,8704,831,469,0
+a3,allowance,opencode/deepseek-v4.1-flash-free,25.83,1,12,3,read edit,2137,12032,3596,3249,0
+a3,billing,opencode/deepseek-v4.1-flash-free,9.15,1,17,3,read edit,2291,8960,690,367,0
+a3,ledger,opencode/deepseek-v4.1-flash-free,7.48,1,8,3,read edit,2275,8704,412,38,0
+b1,allowance,opencode/hy4-flash-free,36.91,1,12,3,read edit,7763,6400,4092,3711,0
+b1,billing,opencode/hy4-flash-free,15.13,1,17,3,read edit,4493,6400,781,541,0
+b1,ledger,opencode/hy4-flash-free,10.45,1,8,3,read edit,4372,6400,650,356,0
+b2,allowance,opencode/hy4-flash-free,19.2,1,12,3,read edit,5571,6400,1903,1516,0
+b2,billing,opencode/hy4-flash-free,11.62,1,17,3,read edit,1452,9472,843,569,0
+b2,ledger,opencode/hy4-flash-free,10.23,1,8,3,read edit,4377,6400,651,338,0
+b3,allowance,opencode/hy4-flash-free,16.56,1,12,3,read edit,5218,6400,1499,1161,0
+b3,billing,opencode/hy4-flash-free,16.47,1,17,3,read edit,4664,6400,992,682,0
+b3,ledger,opencode/hy4-flash-free,10.78,1,8,3,read edit,4411,6400,695,385,0

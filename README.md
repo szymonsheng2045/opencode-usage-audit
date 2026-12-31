@@ -8,6 +8,25 @@ Check an OpenCode Console usage CSV for duplicate daily records and mismatched `
 
 [Check a file in your browser at A2A Crucible](https://a2a-crucible.xyz/opencode-go-charges/#gh-audit-readme) · [Download the source ZIP](https://github.com/szymonsheng2045/opencode-usage-audit/archive/refs/heads/main.zip) · [Test results](https://github.com/szymonsheng2045/opencode-usage-audit/actions/workflows/checks.yml)
 
+## When does a cheaper model cost more?
+
+Run `python3 reprice.py` with the [18 anonymized runs](examples/opencode-runs.csv). It works offline. To test your own usage, [drop an existing OpenCode session into the browser calculator](https://a2a-crucible.xyz/opencode-go-vs-zen/#gh-task). Keep all raw session files private.
+
+Both models ran under **free** OpenCode routes. Each completed the same three small coding tasks three times. All 18 passed the task-specific tests. The amounts below **simulate** paid rates at 10,000 accepted tasks with the same mix. We did not run the candidate through Novita or measure paid savings.
+
+| Scenario | Projected cost | Savings vs baseline |
+| --- | ---: | ---: |
+| DeepSeek V4.1 Flash at standard rates | $8.27 | — |
+| HY4 Flash at alternative rates | $7.27 | +$1.00 |
+| HY4 with all cache reads billed as ordinary input | $11.79 | −$3.52 |
+| HY4 with the original cache and one $5 repair | $12.27 | −$4.00 |
+
+**Break-even requires retaining 77.90% of the candidate's observed cache reads.** This is a share of previously cached tokens, not the model's overall hit rate. The baseline stays fixed. These nine runs per model do not establish quality on your workload.
+
+For each model add uncached input × input rate, cache reads × read rate and generated tokens × output rate. Divide by one million and multiply by 10,000 / 9. Reasoning is already included in generated tokens. There were no cache writes. With fewer cache reads, reprice the displaced tokens at input rates. At break-even, the retained share is (cold cost − baseline cost) / (cold cost − cached cost).
+
+The fixed rates per million tokens were $0.12 / $0.0024 / $0.48 for the [OpenCode baseline](https://opencode.ai/inference/v1/models) and $0.07 / $0.003 / $0.281 for the [alternative](https://api.novita.ai/openai/v1/models), recorded 2027-01-01 UTC+8. The replay never contacts either endpoint. Check current prices and run your own acceptance tests before switching.
+
 ## Run all five checks
 
 Use Python 3.9 or later. Unzip the download and open a terminal in its folder, or clone the repository.
