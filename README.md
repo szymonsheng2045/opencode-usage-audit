@@ -8,6 +8,8 @@ Check an OpenCode Console usage CSV for duplicate daily records and mismatched `
 
 [Check a file in your browser at A2A Crucible](https://a2a-crucible.xyz/opencode-go-charges/#gh-audit-readme) · [Download the source ZIP](https://github.com/szymonsheng2045/opencode-usage-audit/archive/refs/heads/main.zip) · [Test results](https://github.com/szymonsheng2045/opencode-usage-audit/actions/workflows/checks.yml)
 
+![Three CLI examples showing a duplicate, a different account and a cost mismatch](examples/opencode-usage-audit.png)
+
 ## Check a ccusage OpenCode daily report
 
 Does the sum of input, output, cache reads and cache writes equal the reported total **on each day**? Check before repricing. Python 3.9+ works offline. The demo includes a deliberate review case and needs no installation of ccusage.
